@@ -1,0 +1,29 @@
+# Sensitive files - NEVER upload these!
+config.php
+.env
+
+# Dependencies
+vendor/
+node_modules/
+Public/node_modules/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+error_log
+debug.log
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
