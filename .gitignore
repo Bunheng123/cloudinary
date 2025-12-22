@@ -27,3 +27,5 @@ debug.log
 *.tmp
 *.temp
 *.cache
+
+ignores: [".git", "node_modules", "Public/package-lock.json", "Public/package.json"]
