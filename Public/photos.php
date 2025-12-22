@@ -6,7 +6,7 @@
         <div class="p-6 text-2xl font-bold border-b border-gray-700">Cloudinary</div>
         <nav class="flex-1 p-4">
             <ul class="space-y-2">
-                <li><a href="../index.php" class="block px-4 py-2 rounded bg-gray-800 hover:bg-blue-700">All Assets</a></li>
+                <li><a href="index.php" class="block px-4 py-2 rounded bg-gray-800 hover:bg-blue-700">All Assets</a></li>
                 <li><a href="photos.php" class="block px-4 py-2 rounded bg-blue-600 hover:bg-blue-700">Photos</a></li>
                 <li><a href="videos.php" class="block px-4 py-2 rounded bg-gray-800 hover:bg-blue-700">Videos</a></li>
             </ul>

@@ -1,5 +1,4 @@
-<?php include './Public/header.php'; ?>
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<?php include 'header.php'; ?>
 <body class="flex h-screen bg-gray-800">
     <!-- Sidebar -->
     <aside class="w-64 bg-gray-900 text-white flex flex-col">
@@ -7,8 +6,8 @@
         <nav class="flex-1 p-4">
             <ul class="space-y-2">
                 <li><a href="index.php" class="block px-4 py-2 rounded bg-blue-600 hover:bg-blue-700">All Assets</a></li>
-                <li><a href="Public/photos.php" class="block px-4 py-2 rounded bg-gray-800 hover:bg-blue-700">Photos</a></li>
-                <li><a href="Public/videos.php" class="block px-4 py-2 rounded bg-gray-800 hover:bg-blue-700">Videos</a></li>
+                <li><a href="photos.php" class="block px-4 py-2 rounded bg-gray-800 hover:bg-blue-700">Photos</a></li>
+                <li><a href="videos.php" class="block px-4 py-2 rounded bg-gray-800 hover:bg-blue-700">Videos</a></li>
             </ul>
         </nav>
     </aside>
@@ -51,7 +50,7 @@
             <!-- Upload Modal -->
             <div id="uploadModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                 <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
-                    <form action="Public/form-upload.php" method="POST" enctype="multipart/form-data">
+                    <form action="form-upload.php" method="POST" enctype="multipart/form-data">
                         <label for="fileInput" class="block text-lg font-semibold mb-4 text-gray-700">
                             Upload your file
                         </label>
@@ -81,7 +80,7 @@
             </div>
 
             <!-- Hidden Delete Form -->
-            <form id="deleteForm" action="Public/form-delete.php" method="POST" style="display: none;">
+            <form id="deleteForm" action="form-delete.php" method="POST" style="display: none;">
                 <input type="hidden" name="public_id" id="deletePublicId">
                 <input type="hidden" name="resource_type" id="deleteResourceType">
             </form>
@@ -111,7 +110,7 @@
             emptyState.classList.add('hidden');
 
             // Fetch photos from our PHP endpoint
-            fetch('Public/fetch-photos.php')
+            fetch('fetch-photos.php')
                 .then(response => response.json())
                 .then(data => {
                     // Hide skeleton
@@ -262,4 +261,4 @@
     </script>
 </body>
 
-<?php include __DIR__ . '/Public/footer.php'; ?>
+<?php include 'header.php'; ?>

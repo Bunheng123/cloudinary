@@ -6,7 +6,7 @@ use Cloudinary\Cloudinary;
 
 class UploadController {
     private $cloudinary;
-    
+
     public function __construct() {
         $this->cloudinary = new Cloudinary([
             'cloud' => [
@@ -16,38 +16,34 @@ class UploadController {
             ]
         ]);
     }
-    
+
     public function upload() {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_FILES['fileToUpload'])) {
-            header("Location: ../index.php?error=no_file");
+            header("Location: /public/index.php?error=no_file");
             exit;
         }
-        
+
         $file = $_FILES['fileToUpload'];
-        
-        // Validate file
+
         if ($file['error'] !== UPLOAD_ERR_OK) {
-            header("Location: ../index.php?error=upload_failed");
+            header("Location: /public/index.php?error=upload_failed");
             exit;
         }
-        
+
         try {
-            // Upload to Cloudinary
-            $result = $this->cloudinary->uploadApi()->upload($file['tmp_name'], [
+            $this->cloudinary->uploadApi()->upload($file['tmp_name'], [
                 'folder' => 'Test',
                 'resource_type' => 'auto',
                 'use_filename' => true,
                 'unique_filename' => true
             ]);
-            
-            // Success - always redirect to root index.php
-            header("Location: ../index.php?upload=success");
+
+            header("Location: /public/index.php?upload=success");
             exit;
-            
+
         } catch (Exception $e) {
-            header("Location: ../index.php?error=" . urlencode($e->getMessage()));
+            header("Location: /public/index.php?error=" . urlencode($e->getMessage()));
             exit;
         }
     }
 }
-?>

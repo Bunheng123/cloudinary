@@ -1,14 +1,3 @@
-<?php
-// Detect path depth
-$basePath = '';
-if (file_exists(__DIR__ . '/../index.php')) {
-    // if included from inside Public/
-    $basePath = '';
-} else {
-    // if included from root or deeper
-    $basePath = 'Public/';
-}
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +7,7 @@ if (file_exists(__DIR__ . '/../index.php')) {
     <title>Cloudinary Test</title>
 
     <!-- Auto path to CSS -->
-    <link rel="stylesheet" href="<?= $basePath ?>css/output.css">
+    <link rel="stylesheet" href="css/output.css">
 
     <!-- SweetAlert2 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">

@@ -18,33 +18,31 @@ class DeleteController {
     }
     
     public function delete() {
-        // Check if public_id is provided
-        if (!isset($_POST['public_id']) || empty($_POST['public_id'])) {
-            header("Location: ../index.php?error=no_public_id");
-            exit;
-        }
-        
-        $publicId = $_POST['public_id'];
-        $resourceType = $_POST['resource_type'] ?? 'image';
-        
-        try {
-            // Delete from Cloudinary
-            $result = $this->cloudinary->uploadApi()->destroy($publicId, [
-                'resource_type' => $resourceType
-            ]);
-            
-            // Check if deletion was successful
-            if ($result['result'] === 'ok') {
-                header("Location: ../index.php?delete=success");
-            } else {
-                header("Location: ../index.php?error=delete_failed");
-            }
-            exit;
-            
-        } catch (Exception $e) {
-            header("Location: ../index.php?error=" . urlencode($e->getMessage()));
-            exit;
-        }
+    if (!isset($_POST['public_id']) || empty($_POST['public_id'])) {
+        header("Location: /Public/index.php?error=no_public_id");
+        exit;
     }
+
+    $publicId = $_POST['public_id'];
+    $resourceType = $_POST['resource_type'] ?? 'image';
+
+    try {
+        $result = $this->cloudinary->uploadApi()->destroy($publicId, [
+            'resource_type' => $resourceType
+        ]);
+
+        if ($result['result'] === 'ok') {
+            header("Location: /public/index.php?delete=success");
+        } else {
+            header("Location: /public/index.php?error=delete_failed");
+        }
+        exit;
+
+    } catch (Exception $e) {
+        header("Location: /public/index.php?error=" . urlencode($e->getMessage()));
+        exit;
+    }
+}
+
 }
 ?>
