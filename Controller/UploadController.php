@@ -19,7 +19,7 @@ class UploadController {
     
     public function upload() {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_FILES['fileToUpload'])) {
-            header("Location: index.php?error=no_file");  // ← Changed
+            header("Location: ../index.php?error=no_file");
             exit;
         }
         
@@ -27,7 +27,7 @@ class UploadController {
         
         // Validate file
         if ($file['error'] !== UPLOAD_ERR_OK) {
-            header("Location: index.php?error=upload_failed");  // ← Changed
+            header("Location: ../index.php?error=upload_failed");
             exit;
         }
         
@@ -40,12 +40,12 @@ class UploadController {
                 'unique_filename' => true
             ]);
             
-            // Success
-            header("Location: index.php?upload=success");  // ← Changed
+            // Success - always redirect to root index.php
+            header("Location: ../index.php?upload=success");
             exit;
             
         } catch (Exception $e) {
-            header("Location: index.php?error=" . urlencode($e->getMessage()));  // ← Changed
+            header("Location: ../index.php?error=" . urlencode($e->getMessage()));
             exit;
         }
     }

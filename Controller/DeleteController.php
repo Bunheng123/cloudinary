@@ -20,7 +20,7 @@ class DeleteController {
     public function delete() {
         // Check if public_id is provided
         if (!isset($_POST['public_id']) || empty($_POST['public_id'])) {
-            header("Location: index.php?error=no_public_id");
+            header("Location: ../index.php?error=no_public_id");
             exit;
         }
         
@@ -35,14 +35,14 @@ class DeleteController {
             
             // Check if deletion was successful
             if ($result['result'] === 'ok') {
-                header("Location: index.php?delete=success");
+                header("Location: ../index.php?delete=success");
             } else {
-                header("Location: index.php?error=delete_failed");
+                header("Location: ../index.php?error=delete_failed");
             }
             exit;
             
         } catch (Exception $e) {
-            header("Location: index.php?error=" . urlencode($e->getMessage()));
+            header("Location: ../index.php?error=" . urlencode($e->getMessage()));
             exit;
         }
     }
